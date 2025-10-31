@@ -1,0 +1,24 @@
+
+stages:
+  - test
+
+newman_tests:
+  image: node:18
+  stage: test
+  script:
+    - npm i -g newman newman-reporter-html
+    - ./postman/run/run_postman_collections.sh --env dev
+  artifacts:
+    paths:
+      - postman/reports/
+
+rest_assured_tests:
+  image: maven:3.8-jdk-11
+  stage: test
+  script:
+    - cd rest-assured
+    - mvn test
+  artifacts:
+    when: always
+    paths:
+      - rest-assured/target/surefire-reports/

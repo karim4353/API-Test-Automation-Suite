@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="1" failures="0" time="0.123">
+  <testsuite name="rest-assured" tests="1" failures="0" time="0.123">
+    <testcase classname="com.example.api.tests.UserApiTest" name="createReadUpdateDeleteUser" time="0.123"/>
+  </testsuite>
+</testsuites>

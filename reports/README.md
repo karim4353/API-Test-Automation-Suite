@@ -1,0 +1,1 @@
+Reports folder contains sample Newman HTML, JUnit XML and placeholder Allure results.

@@ -1,0 +1,21 @@
+
+pipeline {
+  agent any
+  stages {
+    stage('Checkout') { steps { checkout scm } }
+    stage('Install Tools') { steps { echo 'Ensure Docker/Node/Maven available on agents' } }
+    stage('Run Newman Collections') {
+      steps {
+        sh './postman/run/run_postman_collections.sh --env dev --collection api-functional-tests.postman_collection.json'
+      }
+      post { always { archiveArtifacts artifacts: 'postman/reports/**', allowEmptyArchive: true } }
+    }
+    stage('Run REST Assured') {
+      steps {
+        dir('rest-assured') { sh 'mvn test' }
+      }
+      post { always { junit 'rest-assured/target/surefire-reports/*.xml' } }
+    }
+    stage('Publish') { steps { echo 'Publish reports to ALM/Artifact store' } }
+  }
+}

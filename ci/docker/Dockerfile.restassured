@@ -1,0 +1,5 @@
+
+FROM maven:3.8.7-jdk-11
+WORKDIR /workspace
+COPY rest-assured /workspace/rest-assured
+CMD ["mvn","-f","/workspace/rest-assured/pom.xml","test"] 

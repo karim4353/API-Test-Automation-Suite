@@ -1,0 +1,7 @@
+
+FROM node:18-bullseye
+WORKDIR /workspace
+RUN npm i -g newman newman-reporter-html
+COPY postman /workspace/postman
+COPY postman/run /workspace/run
+CMD ["/bin/bash","/workspace/run/run_postman_collections.sh","--env","dev"]
